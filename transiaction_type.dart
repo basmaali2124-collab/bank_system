@@ -1,0 +1,1 @@
+enum TransiactionType {deposit,withdraw}
