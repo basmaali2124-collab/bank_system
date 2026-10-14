@@ -5,7 +5,8 @@ import 'bank_account.dart';
 import 'card_type.dart';
 import 'customer.dart';
 import 'account_storage.dart';
-import 'account_display.dart';
+import 'display_helper.dart';
+import 'user_type.dart';
 
 void createAccount(List<BankAccount> accounts) {
   stdout.write('Enter your name: ');
@@ -16,6 +17,11 @@ void createAccount(List<BankAccount> accounts) {
 
   stdout.write('Enter your national ID: ');
   String nationalId = stdin.readLineSync() ?? '';
+  for(BankAccount account in accounts){
+     if(account.customer.nationalId==nationalId){
+      throw Exception('this National ID is already exit');
+     }
+  }
 
   stdout.write('Enter your account number: ');
   String accountNumber = stdin.readLineSync() ?? '';
@@ -61,7 +67,7 @@ void createAccount(List<BankAccount> accounts) {
     saveAccounts(accounts);
 
     print('\nAccount created and saved successfully!');
-    displayAccount(account);
+    DisplayHelper.displayAccount(account,UserType.customer);
   } catch (e) {
     print('Error: $e');
   }

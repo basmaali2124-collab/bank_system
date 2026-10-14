@@ -9,7 +9,7 @@ class BankAccount {
   double _balance;
   Customer _customer;
   CardType _card;
-  List<Transiaction> _transiactions=[];
+  List<Transiaction>? _transiactions;
   BankAccount({
     required String accountNumber,
     required Customer customer,
@@ -39,11 +39,11 @@ class BankAccount {
   double depositMoney(double funds) {
     if (funds > 0) {
       _balance += funds;
-        _transiactions.add(Transiaction(dateTime: DateTime.now() , transiactionType: TransiactionType.deposit, amount: funds, status: true,));
+        _transiactions?.add(Transiaction(dateTime: DateTime.now() , transiactionType: TransiactionType.deposit, amount: funds, status: true,));
     
        return _balance;
      }
-   else { _transiactions.add(Transiaction(dateTime: DateTime.now() , transiactionType: TransiactionType.deposit, amount: funds, status: false,));
+   else { _transiactions?.add(Transiaction(dateTime: DateTime.now() , transiactionType: TransiactionType.deposit, amount: funds, status: false,));
     
     throw Exception('funds can\'t be negative');}
   }
@@ -51,19 +51,19 @@ class BankAccount {
   double withdrawMoney(double funds) {
     if (funds > 0 && funds <= _balance) {
       _balance -= funds;
-       _transiactions.add(Transiaction(dateTime: DateTime.now() , transiactionType: TransiactionType.withdraw, amount: funds, status: true,));
+       _transiactions?.add(Transiaction(dateTime: DateTime.now() , transiactionType: TransiactionType.withdraw, amount: funds, status: true,));
     
         return _balance;
     }
   
-    else { _transiactions.add(Transiaction(dateTime: DateTime.now(), transiactionType: TransiactionType.withdraw, amount: funds, status: false,));
+    else { _transiactions?.add(Transiaction(dateTime: DateTime.now(), transiactionType: TransiactionType.withdraw, amount: funds, status: false,));
     
       throw Exception('funds can\'t be negative or bigger than balance');}
   }
  
   void displayAccountInformation() {
     print(
-      " Customer name : ${_customer.name} \n Address : ${_customer.address} \n Card Type : ${card.name} \n Account number : $accountNumber \n Current balance : $balance \n Date :${_transiactions[1].dateTime} \n status :${_transiactions[1].status}",
+      " Customer name : ${_customer.name} \n Address : ${_customer.address} \n Card Type : ${card.name} \n Account number : $accountNumber \n Current balance : $balance \n Date :${_transiactions![1].dateTime} \n status :${_transiactions![1].status}",
     );
   }
 

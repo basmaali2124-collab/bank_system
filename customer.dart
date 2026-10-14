@@ -1,9 +1,10 @@
 class Customer {
+  static int _counter=1000;
   String _id;
   String _nationalId;
   String _name;
   String _address;
-  //String _cardType;
+  int _cardNumber;
   Customer({
     required String id,
     required String name,
@@ -12,7 +13,8 @@ class Customer {
   }) : _id = id,
        _name = name,
        _address = address,
-       _nationalId=nationalId{ if(nationalId.length!=14){
+       _nationalId=nationalId,
+       _cardNumber=++_counter{ if(nationalId.length!=14){
       throw Exception("national ID should be 14 digit");
     }
     _nationalId = nationalId;}
@@ -21,7 +23,7 @@ class Customer {
   String get name => _name;
   String get address => _address;
   String get nationalId => _nationalId;
-
+  int get  cardNumber =>_cardNumber;
   void set id(String id) {
     _id = id;
   }
@@ -46,6 +48,7 @@ Map<String, dynamic> toMap() {
     'name': _name,
     'address': _address,
     'nationalId': _nationalId,
+    'cardNumber':_cardNumber
   };
 }
 
@@ -53,6 +56,8 @@ Customer.fromMap(Map<String, dynamic> map)
     : _id = map['id'],
       _name = map['name'],
       _address = map['address'],
-      _nationalId = map['nationalId'];
+      _nationalId = map['nationalId'],
+      _cardNumber=map['cardNumber'];
+      
   
 }

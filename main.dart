@@ -5,7 +5,7 @@ import 'bank_account.dart';
 import 'account_storage.dart';
 import 'create_account.dart';
 import 'user_operations.dart';
-import 'admin.dart';
+import 'admin_display.dart';
 
 void main() {
   List<BankAccount> accounts = loadAccounts();
@@ -36,7 +36,7 @@ void main() {
         print('Invalid choice.');
       }
     } else if (role == '2') {
-      showAdminAccounts(accounts);
+     adminDisplay.showAdminAccounts(accounts);
     } else if (role == '3') {
       isRunning = false;
       print('Goodbye!');

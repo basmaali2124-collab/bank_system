@@ -2,17 +2,17 @@
 import 'dart:io';
 
 import 'bank_account.dart';
-import 'account_display.dart';
+import 'display_helper.dart';
 import 'account_storage.dart';
+import 'user_type.dart';
 
 void loginUser(List<BankAccount> accounts) {
-  stdout.write('Enter your national ID: ');
-  String nationalId = stdin.readLineSync() ?? '';
+  stdout.write('Enter your Accoount Number: ');
+  String cardNumber = stdin.readLineSync() ?? '';
 
   BankAccount? foundAccount;
-
   for (BankAccount account in accounts) {
-    if (account.customer.nationalId == nationalId) {
+    if (account.customer.cardNumber ==cardNumber) {
       foundAccount = account;
       break;
     }
@@ -40,7 +40,7 @@ void loginUser(List<BankAccount> accounts) {
     String? choice = stdin.readLineSync();
 
     if (choice == '1') {
-      displayAccount(account);
+     DisplayHelper.displayAccount(account,UserType.customer);
     } else if (choice == '2') {
       stdout.write('Enter deposit amount: ');
       String input = stdin.readLineSync() ?? '';
@@ -55,7 +55,7 @@ void loginUser(List<BankAccount> accounts) {
           saveAccounts(accounts);
 
           print('Deposit completed successfully!');
-          displayAccount(account);
+          DisplayHelper.displayAccount(account,UserType.customer);
         } catch (e) {
           print('Error: $e');
         }
@@ -63,10 +63,10 @@ void loginUser(List<BankAccount> accounts) {
     } else if (choice == '3') {
       stdout.write('Enter withdrawal amount: ');
       String input = stdin.readLineSync() ?? '';
-
+       
       double? amount = double.tryParse(input);
 
-      if (amount == null || amount <= 0) {
+      if (amount == null || amount <= 0 || amount >account.card.limit) {
         print('Invalid amount.');
       } else {
         try {
@@ -74,7 +74,7 @@ void loginUser(List<BankAccount> accounts) {
           saveAccounts(accounts);
 
           print('Withdrawal completed successfully!');
-          displayAccount(account);
+          DisplayHelper.displayAccount(account,UserType.customer);
         } catch (e) {
           print('Error: $e');
         }
