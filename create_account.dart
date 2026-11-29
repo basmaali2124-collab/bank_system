@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'bank_account.dart';
@@ -17,10 +16,11 @@ void createAccount(List<BankAccount> accounts) {
 
   stdout.write('Enter your national ID: ');
   String nationalId = stdin.readLineSync() ?? '';
-  for(BankAccount account in accounts){
-     if(account.customer.nationalId==nationalId){
-      throw Exception('this National ID is already exit');
-     }
+  for (BankAccount account in accounts) {
+    if (account.customer.nationalId == nationalId) {
+      print('This National ID already exists. Account was not created.');
+      return;
+    }
   }
 
   stdout.write('Enter your account number: ');
@@ -67,7 +67,7 @@ void createAccount(List<BankAccount> accounts) {
     saveAccounts(accounts);
 
     print('\nAccount created and saved successfully!');
-    DisplayHelper.displayAccount(account,UserType.customer);
+    DisplayHelper.displayAccount(account, UserType.customer);
   } catch (e) {
     print('Error: $e');
   }
